@@ -1,0 +1,113 @@
+.container {
+  margin-top: 50px;
+}
+.row img {
+  width: 100%;
+}
+.row > div {
+  overflow: hidden;
+}
+.row .caption {
+  background-color: white;
+  text-align: center;
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  padding: 10px;
+  bottom: -100%;
+  transition: all 0.5s;
+}
+.row .caption h3 {
+  margin-bottom: 10px;
+}
+.row > div:hover .caption {
+  bottom: 10px;
+}
+.overlay {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.518);
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.overlay img {
+  width: 100%;
+  z-index: 1000;
+}
+.overlay div {
+  width: 800px;
+  height: 500px;
+  position: relative;
+}
+@media (max-width: 992px) {
+  .overlay div {
+    width: 600px;
+  }
+}
+@media (max-width: 767px) {
+  .overlay div {
+    width: 500px;
+  }
+}
+.overlay div .close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transform: translate(50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: red;
+  color: white;
+  cursor: pointer;
+}
+@media (max-width: 576px) {
+  .overlay div {
+    width: 100%;
+  }
+  .overlay div .close {
+    display: none;
+  }
+}
+.overlay div .right-angle,
+.overlay div .left-angle {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.817);
+  color: white;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  z-index: 10;
+}
+.overlay div .right-angle {
+  right: 20px;
+}
+.overlay div .left-angle {
+  left: 20px;
+}
+.overlay div .current-image {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 22px;
+  background-color: black;
+  padding: 5px;
+}
+.hide {
+  display: none;
+}
